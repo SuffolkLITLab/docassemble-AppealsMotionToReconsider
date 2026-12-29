@@ -401,6 +401,14 @@ question: |
   Tell us about the **${ ordinal(i) }** point you want to make
 subquestion: |
   You must state the particular point(s) of law or fact which were overlooked or misapprehended by the Appeals Court.
+  % if len(points_for_motion.complete_elements()) > 0:
+
+  You already told us about:
+
+  % for point in points_for_motion.complete_elements():
+  * ${ point.reason }
+  % endfor
+  % endif
 fields: 
   - no label: points_for_motion[i].reason
     input type: area
